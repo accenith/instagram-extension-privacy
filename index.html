@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Media Saver for Instagram</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fg: #1a1a1a;
+      --muted: #555;
+      --bg: #fafafa;
+      --card: #fff;
+      --border: #e6e6e6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #f2f2f2;
+        --muted: #a8a8a8;
+        --bg: #121212;
+        --card: #1c1c1c;
+        --border: #2e2e2e;
+      }
+    }
+    body {
+      margin: 0;
+      font: 16px/1.55 system-ui, Segoe UI, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.35rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+    p, li { color: var(--muted); }
+    p strong, li strong { color: var(--fg); font-weight: 600; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    ul { padding-left: 1.2rem; }
+    a { color: inherit; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — Media Saver for Instagram</h1>
+    <p class="meta">Last updated: 7 December 2026</p>
+
+    <div class="card">
+      <p><strong>Short version:</strong> Media Saver runs entirely in your browser. It does not send your data to our servers. We do not run analytics, ads, or third-party trackers. Files you save go to your computer’s Downloads folder.</p>
+    </div>
+
+    <h2>Who we are</h2>
+    <p>Media Saver for Instagram (“Media Saver”, “the extension”) is a Chrome extension that helps you download photos, videos, Reels, Stories, and Highlights from Instagram to your device, including optional bulk archive and automatic archive of new posts and Reels.</p>
+    <p>This policy describes how the extension handles data on your device.</p>
+
+    <h2>What data the extension uses</h2>
+    <p>The extension may process the following, only to provide its features:</p>
+    <ul>
+      <li><strong>Instagram session cookies</strong> (<code>sessionid</code>, <code>csrftoken</code>, <code>ds_user_id</code> and related cookies for <code>instagram.com</code>) — read only when the automatic archive feature needs to check watched accounts while no Instagram tab is open. Cookies are sent only to Instagram, never to us.</li>
+      <li><strong>Page and media content on Instagram</strong> — media URLs and post metadata needed to download the files you choose to save.</li>
+      <li><strong>Settings and local state</strong> — download folder name, careful mode, intro tips seen, job progress, watched accounts for automatic archive, a local counter of saved files, and small caches that help the extension talk to Instagram’s web client.</li>
+      <li><strong>Downloaded files</strong> — written to your Downloads folder (for example under <code>Downloads/Instagram/…</code>). The browser’s download system manages these files.</li>
+    </ul>
+
+    <h2>How data is stored</h2>
+    <ul>
+      <li>Settings, jobs, watched accounts, and caches are stored with <strong>Chrome local storage</strong> on your device (<code>chrome.storage.local</code>). They are <strong>not</strong> synced to Google’s servers by this extension.</li>
+      <li>An index used by automatic archive may also keep file records in IndexedDB inside the extension, on your device only.</li>
+      <li>No account with us is created. We operate no backend for this extension.</li>
+    </ul>
+
+    <h2>How data is used</h2>
+    <ul>
+      <li>To download the media you request, one item or in bulk.</li>
+      <li>To show job progress, recent downloads, and totals in the popup.</li>
+      <li>To remember your settings and watched accounts for automatic archive.</li>
+      <li>To talk to Instagram as your signed-in browser session (the same way the Instagram website does).</li>
+    </ul>
+
+    <h2>Network requests</h2>
+    <p>The extension only contacts Instagram-related hosts needed for saving media:</p>
+    <ul>
+      <li><code>www.instagram.com</code></li>
+      <li><code>*.cdninstagram.com</code></li>
+      <li><code>*.fbcdn.net</code></li>
+    </ul>
+    <p>Those requests use your existing Instagram login in Chrome. The extension does not transmit your data to any other service operated by us.</p>
+
+    <h2>Third-party services</h2>
+    <p>This extension does not embed analytics, advertising, crash reporting, or other third-party SDKs. Instagram / Meta operate the sites and CDNs you already use when browsing Instagram; their own terms and privacy policies apply to that service.</p>
+
+    <h2>Data sharing</h2>
+    <p>We do not sell, rent, or share your data with third parties. The extension does not send personal data to us because we do not collect it on a server.</p>
+
+    <h2>Data retention and deletion</h2>
+    <ul>
+      <li>Local settings and state remain until you clear the extension’s data or uninstall it.</li>
+      <li>Uninstalling the extension removes its local storage and IndexedDB data.</li>
+      <li>Files already saved to your Downloads folder stay on your computer until you delete them yourself.</li>
+      <li>You can turn off automatic archive and remove watched accounts from the profile archive panel at any time.</li>
+    </ul>
+
+    <h2>Children’s privacy</h2>
+    <p>The extension is not directed at children under 13. Do not use it if you are not allowed to use Instagram under applicable rules.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If data practices change, this page will be updated and the “Last updated” date will change. Material changes should be reflected in the Chrome Web Store listing as well.</p>
+
+    <h2>Contact</h2>
+    <p>Privacy questions about Media Saver: <a href="mailto:accenith.group@gmail.com">accenith.group@gmail.com</a></p>
+    <p>Project repository: <a href="https://github.com/accenith/instagram-extension">https://github.com/accenith/instagram-extension</a></p>
+  </main>
+</body>
+</html>
