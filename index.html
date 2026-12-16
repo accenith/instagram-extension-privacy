@@ -47,76 +47,91 @@
       padding: 1rem 1.1rem;
       margin: 1rem 0;
     }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; color: var(--muted); }
+    th { background: var(--card); color: var(--fg); }
   </style>
 </head>
 <body>
   <main>
     <h1>Privacy Policy — Media Saver for Instagram</h1>
-    <p class="meta">Last updated: 7 December 2026</p>
+    <p class="meta">Last updated: 16 December 2026</p>
 
     <div class="card">
-      <p><strong>Short version:</strong> Media Saver runs entirely in your browser. It does not send your data to our servers. We do not run analytics, ads, or third-party trackers. Files you save go to your computer’s Downloads folder.</p>
+      <p>
+        <strong>Short version:</strong> Downloads and processing happen on your device.
+        Instagram media bytes are not uploaded to us. License and free-quota checks go to
+        Keyissuer (<code>licenses.keyissuer.com</code>). Automatic archive uses your Instagram
+        session only with Instagram. We do not run analytics or ads SDKs.
+      </p>
     </div>
 
     <h2>Who we are</h2>
     <p>Media Saver for Instagram (“Media Saver”, “the extension”) is a Chrome extension that helps you download photos, videos, Reels, Stories, and Highlights from Instagram to your device, including optional bulk archive and automatic archive of new posts and Reels.</p>
-    <p>This policy describes how the extension handles data on your device.</p>
 
     <h2>What data the extension uses</h2>
-    <p>The extension may process the following, only to provide its features:</p>
-    <ul>
-      <li><strong>Instagram session cookies</strong> (<code>sessionid</code>, <code>csrftoken</code>, <code>ds_user_id</code> and related cookies for <code>instagram.com</code>) — read only when the automatic archive feature needs to check watched accounts while no Instagram tab is open. Cookies are sent only to Instagram, never to us.</li>
-      <li><strong>Page and media content on Instagram</strong> — media URLs and post metadata needed to download the files you choose to save.</li>
-      <li><strong>Settings and local state</strong> — download folder name, careful mode, intro tips seen, job progress, watched accounts for automatic archive, a local counter of saved files, and small caches that help the extension talk to Instagram’s web client.</li>
-      <li><strong>Downloaded files</strong> — written to your Downloads folder (for example under <code>Downloads/Instagram/…</code>). The browser’s download system manages these files.</li>
-    </ul>
-
-    <h2>How data is stored</h2>
-    <ul>
-      <li>Settings, jobs, watched accounts, and caches are stored with <strong>Chrome local storage</strong> on your device (<code>chrome.storage.local</code>). They are <strong>not</strong> synced to Google’s servers by this extension.</li>
-      <li>An index used by automatic archive may also keep file records in IndexedDB inside the extension, on your device only.</li>
-      <li>No account with us is created. We operate no backend for this extension.</li>
-    </ul>
-
-    <h2>How data is used</h2>
-    <ul>
-      <li>To download the media you request, one item or in bulk.</li>
-      <li>To show job progress, recent downloads, and totals in the popup.</li>
-      <li>To remember your settings and watched accounts for automatic archive.</li>
-      <li>To talk to Instagram as your signed-in browser session (the same way the Instagram website does).</li>
-    </ul>
+    <table>
+      <thead><tr><th>Data</th><th>Where</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Settings and job / watch state</td>
+          <td>On your device</td>
+          <td>Run archives and remember preferences</td>
+        </tr>
+        <tr>
+          <td>Instagram session cookies (<code>sessionid</code>, <code>ds_user_id</code>, etc.)</td>
+          <td>Read in the worker; session cookies sent only to Instagram for archive; <code>ds_user_id</code> also sent to Keyissuer as free-quota identity</td>
+          <td>Check watched accounts as you; keep free profile-archive quota continuous for the same Instagram account</td>
+        </tr>
+        <tr>
+          <td>Media bytes</td>
+          <td>Your device (temporary blobs, then Downloads)</td>
+          <td>Complete the save you started</td>
+        </tr>
+        <tr>
+          <td>License key</td>
+          <td>Local storage; sent to Keyissuer</td>
+          <td>Check Pro. Media is not sent</td>
+        </tr>
+        <tr>
+          <td>Free-quota cookie, recovery token, optional opaque Chrome profile id</td>
+          <td>Keyissuer cookie / local storage / <code>chrome.identity</code></td>
+          <td>Enforce free profile-archive limit across reinstall</td>
+        </tr>
+        <tr>
+          <td>Instagram user id (<code>ds_user_id</code>)</td>
+          <td>Sent only on free-usage API calls as <code>ig_user_id</code></td>
+          <td>Quota continuity for the same Instagram account (not username or password)</td>
+        </tr>
+      </tbody>
+    </table>
 
     <h2>Network requests</h2>
-    <p>The extension only contacts Instagram-related hosts needed for saving media:</p>
+    <p>The extension contacts:</p>
     <ul>
-      <li><code>www.instagram.com</code></li>
-      <li><code>*.cdninstagram.com</code></li>
-      <li><code>*.fbcdn.net</code></li>
+      <li><code>www.instagram.com</code>, <code>*.cdninstagram.com</code>, <code>*.fbcdn.net</code> — to fetch media you chose to save / check watched accounts</li>
+      <li><code>licenses.keyissuer.com</code> (Keyissuer) — Pro license checks and free profile-archive quota check/consume</li>
     </ul>
-    <p>Those requests use your existing Instagram login in Chrome. The extension does not transmit your data to any other service operated by us.</p>
+    <p>Media bytes are not sent to Keyissuer.</p>
 
     <h2>Third-party services</h2>
-    <p>This extension does not embed analytics, advertising, crash reporting, or other third-party SDKs. Instagram / Meta operate the sites and CDNs you already use when browsing Instagram; their own terms and privacy policies apply to that service.</p>
+    <p>This extension does not embed analytics, advertising, or crash-reporting SDKs. Instagram / Meta operate the sites and CDNs you already use when browsing Instagram. Keyissuer operates the license host used for Pro and free-quota enforcement.</p>
 
     <h2>Data sharing</h2>
-    <p>We do not sell, rent, or share your data with third parties. The extension does not send personal data to us because we do not collect it on a server.</p>
+    <p>We do not sell your data. Keyissuer receives the license key and free-usage identity traffic described above. Instagram/CDNs receive only the requests needed to serve the media you asked to save.</p>
 
     <h2>Data retention and deletion</h2>
     <ul>
       <li>Local settings and state remain until you clear the extension’s data or uninstall it.</li>
-      <li>Uninstalling the extension removes its local storage and IndexedDB data.</li>
+      <li>Removing a license key in the popup deletes the stored key.</li>
       <li>Files already saved to your Downloads folder stay on your computer until you delete them yourself.</li>
-      <li>You can turn off automatic archive and remove watched accounts from the profile archive panel at any time.</li>
     </ul>
-
-    <h2>Children’s privacy</h2>
-    <p>The extension is not directed at children under 13. Do not use it if you are not allowed to use Instagram under applicable rules.</p>
 
     <h2>Changes to this policy</h2>
     <p>If data practices change, this page will be updated and the “Last updated” date will change. Material changes should be reflected in the Chrome Web Store listing as well.</p>
 
     <h2>Contact</h2>
-    <p>Privacy questions about Media Saver: <a href="mailto:accenith.group@gmail.com">accenith.group@gmail.com</a></p>
+    <p>Privacy questions about Media Saver: <a href="mailto:contact@keyissuer.com">contact@keyissuer.com</a></p>
   </main>
 </body>
 </html>
